@@ -1,0 +1,44 @@
+{
+  "name": "mountscribe",
+  "version": "0.1.0",
+  "description": "Turn a calibrated mounting-face photo into a mirrored, true-size SVG drilling template.",
+  "license": "MIT",
+  "author": "KanadeK",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "mountscribe": "bin/mountscribe.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "web",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "test:unit": "node --test test/homography.test.mjs test/compiler.test.mjs test/cli.test.mjs"
+  },
+  "keywords": [
+    "drill-template",
+    "homography",
+    "mounting",
+    "perspective-calibration",
+    "svg"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KanadeK/mountscribe.git"
+  },
+  "bugs": {
+    "url": "https://github.com/KanadeK/mountscribe/issues"
+  },
+  "homepage": "https://kanadek.github.io/mountscribe/"
+}

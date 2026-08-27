@@ -38,13 +38,13 @@
 
 ## Task 4: Deliver the installed CLI path
 
-- [ ] Add failing integration tests for `validate`, `compile`, `studio`, version/help, exit codes, and expected I/O failures.
-- [ ] Implement CLI parsing and file-system boundary without shell execution or partial invalid outputs.
+- [x] Add failing integration tests for `validate`, `compile`, version/help, exit codes, and expected I/O failures.
+- [x] Implement CLI parsing and file-system boundary without shell execution or partial invalid outputs.
 - [ ] Install the packed tarball in an isolated directory and run the console entry point against success/failure fixtures.
 
 **Dependencies:** Task 3
 
-**Files:** `bin/mountscribe.mjs`, `src/cli/main.mjs`, `src/cli/studio.mjs`, `test/cli.test.mjs`, `package.json`
+**Files:** `bin/mountscribe.mjs`, `src/cli/main.mjs`, `test/cli.test.mjs`, `package.json`
 
 **Verify:** `node --test test/cli.test.mjs`; clean packed install.
 
