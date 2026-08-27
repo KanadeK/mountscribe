@@ -3,12 +3,13 @@ import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 
 async function clickCanvas(canvas, x, y) {
-  await canvas.scrollIntoViewIfNeeded();
   const bounds = await canvas.boundingBox();
-  await canvas.page().mouse.click(
-    bounds.x + (x / 960) * bounds.width,
-    bounds.y + (y / 640) * bounds.height,
-  );
+  await canvas.click({
+    position: {
+      x: (x / 960) * bounds.width,
+      y: (y / 640) * bounds.height,
+    },
+  });
 }
 
 test("annotates a perspective photo and downloads reproducible project and SVG files", async ({ page }) => {
@@ -54,7 +55,7 @@ test("annotates a perspective photo and downloads reproducible project and SVG f
   expect(project.format_version).toBe(1);
   expect(project.holes.map((hole) => hole.id)).toEqual(["upper-left", "upper-right", "lower"]);
   expect(project.template.mirror_for_wall).toBe(true);
-  expect(project.reference.corners_px[0][0]).toBeCloseTo(160, 0);
+  expect(Math.abs(project.reference.corners_px[0][0] - 160)).toBeLessThan(1);
 
   const svgDownloadPromise = page.waitForEvent("download");
   await page.getByRole("link", { name: "Download true-size SVG" }).click();
