@@ -7,3 +7,5 @@ export class MountScribeError extends Error {
 }
 
 export class GeometryError extends MountScribeError {}
+
+export class ProjectError extends MountScribeError {}

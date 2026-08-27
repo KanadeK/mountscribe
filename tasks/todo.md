@@ -26,9 +26,9 @@
 
 ## Task 3: Compile a real wall-view template
 
-- [ ] Add failing tests for strict format validation, unit normalization, asymmetric mirroring, SVG escaping, and A4/Letter tiling.
-- [ ] Implement normalized project parsing, mapped geometry, report metrics, full SVG, and page SVGs.
-- [ ] Prove invalid input creates no output and deterministic output is byte-identical.
+- [x] Add failing tests for strict format validation, unit normalization, asymmetric mirroring, SVG escaping, and A4/Letter tiling.
+- [x] Implement normalized project parsing, mapped geometry, report metrics, full SVG, and page SVGs.
+- [x] Prove core invalid input fails before rendering and deterministic output is byte-identical; CLI no-output behavior remains in Task 4.
 
 **Dependencies:** Task 2
 
