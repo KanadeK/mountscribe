@@ -14,6 +14,7 @@ import {
   GeometryError,
   ProjectError,
 } from "../core/errors.mjs";
+import { startStudio } from "./studio.mjs";
 
 export const VERSION = "0.1.0";
 
@@ -23,6 +24,7 @@ const HELP = `MountScribe ${VERSION}
 Usage:
   mountscribe validate <project>
   mountscribe compile <project> --out <directory> [--paper a4|letter] [--force]
+  mountscribe studio [--port <number>]
   mountscribe --version
   mountscribe --help
 
@@ -105,6 +107,20 @@ function parseCompileArguments(args) {
     throw argumentError('--paper must be "a4" or "letter"');
   }
   return options;
+}
+
+function parseStudioArguments(args) {
+  if (args.length === 0) {
+    return { port: 4173 };
+  }
+  if (args.length !== 2 || args[0] !== "--port") {
+    throw argumentError("studio accepts only --port <number>");
+  }
+  const port = Number(args[1]);
+  if (!Number.isInteger(port) || port < 0 || port > 65535) {
+    throw argumentError("studio port must be an integer from 0 to 65535");
+  }
+  return { port };
 }
 
 async function prepareOutputDirectory(outputPath, force) {
@@ -205,6 +221,12 @@ async function compileCommand(args, context) {
   );
 }
 
+async function studioCommand(args, context) {
+  const options = parseStudioArguments(args);
+  const studio = await startStudio(options);
+  context.stdout.write(`MountScribe Studio: ${studio.url}\nPress Ctrl+C to stop.\n`);
+}
+
 export async function runCli(args, context = {}) {
   const runtime = {
     cwd: context.cwd ?? process.cwd(),
@@ -227,6 +249,10 @@ export async function runCli(args, context = {}) {
     }
     if (command === "compile") {
       await compileCommand(rest, runtime);
+      return 0;
+    }
+    if (command === "studio") {
+      await studioCommand(rest, runtime);
       return 0;
     }
     throw argumentError(`unknown command: ${command}`);

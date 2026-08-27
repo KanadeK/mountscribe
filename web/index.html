@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Turn four reference points and mounting holes from a local photo into a true-size wall template.">
+    <meta name="theme-color" content="#15242d">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+    <title>MountScribe Studio</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="MountScribe Studio home">
+        <span class="brand-mark" aria-hidden="true">⌖</span>
+        <span>MountScribe</span>
+      </a>
+      <p>Photo geometry → wall-ready drill template</p>
+      <a class="header-link" href="https://github.com/KanadeK/mountscribe">Source</a>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="studio-title">
+        <p class="eyebrow">LOCAL-FIRST CALIBRATION WORKBENCH</p>
+        <h1 id="studio-title">Make the missing mounting template.</h1>
+        <p>Load a photo of a flat mounting face, mark a known rectangle and its holes, then export a mirrored SVG at physical size. Your image stays in this browser.</p>
+      </section>
+
+      <div class="workbench">
+        <aside class="controls" aria-label="Project controls">
+          <section>
+            <div class="section-heading">
+              <span>01</span>
+              <h2>Source</h2>
+            </div>
+            <label for="project-name">Project name</label>
+            <input id="project-name" value="Untitled mounting face" maxlength="120">
+            <label for="image-file">Mounting-face photo</label>
+            <input id="image-file" type="file" accept="image/*">
+            <button id="load-demo" class="secondary" type="button">Load synthetic demo</button>
+            <p class="privacy-note">No upload, account, telemetry, or network processing.</p>
+          </section>
+
+          <section>
+            <div class="section-heading">
+              <span>02</span>
+              <h2>Reference rectangle</h2>
+            </div>
+            <div class="field-grid three">
+              <label>Width <input id="reference-width" type="number" min="0.001" step="any" value="300"></label>
+              <label>Height <input id="reference-height" type="number" min="0.001" step="any" value="200"></label>
+              <label>Unit
+                <select id="reference-unit">
+                  <option value="mm">mm</option>
+                  <option value="in">in</option>
+                </select>
+              </label>
+            </div>
+            <p id="point-progress" class="progress">Load a photo to begin.</p>
+          </section>
+
+          <section>
+            <div class="section-heading">
+              <span>03</span>
+              <h2>Mounting holes</h2>
+            </div>
+            <div class="field-grid hole-fields">
+              <label>ID <input id="hole-id" value="hole-01" maxlength="80"></label>
+              <label>Diameter <input id="hole-diameter" type="number" min="0.001" max="100" step="any" value="5"></label>
+              <label>Unit
+                <select id="hole-unit">
+                  <option value="mm">mm</option>
+                  <option value="in">in</option>
+                </select>
+              </label>
+            </div>
+            <ol id="hole-list" class="hole-list" aria-label="Annotated holes"></ol>
+          </section>
+
+          <section>
+            <div class="section-heading">
+              <span>04</span>
+              <h2>Output</h2>
+            </div>
+            <label class="check-row"><input id="mirror-wall" type="checkbox" checked> Mirror mounting face for wall view</label>
+            <label for="padding">Template padding (mm)</label>
+            <input id="padding" type="number" min="0" max="1000" step="any" value="15">
+            <button id="generate" class="primary" type="button" disabled>Generate project &amp; SVG</button>
+          </section>
+        </aside>
+
+        <section class="stage-panel" aria-labelledby="canvas-title">
+          <div class="stage-toolbar">
+            <div>
+              <p class="eyebrow">ANNOTATION STAGE</p>
+              <h2 id="canvas-title">Mounting face</h2>
+            </div>
+            <div class="toolbar-actions">
+              <button id="undo" class="text-button" type="button" disabled>Undo point</button>
+              <button id="reset" class="text-button" type="button" disabled>Reset marks</button>
+            </div>
+          </div>
+          <div class="canvas-shell">
+            <canvas id="annotation-canvas" width="960" height="640" tabindex="0" aria-labelledby="canvas-title" aria-describedby="canvas-help"></canvas>
+            <p id="canvas-empty">Load a photo or the synthetic demo.</p>
+          </div>
+          <p id="canvas-help" class="canvas-help">Click to place points. Keyboard: focus the canvas, move the crosshair with arrow keys, then press Enter or Space.</p>
+          <output id="status" class="status" aria-live="polite">Waiting for a source image.</output>
+
+          <section id="result" class="result" hidden aria-labelledby="result-title">
+            <div>
+              <p class="eyebrow">COMPILED LOCALLY</p>
+              <h2 id="result-title">Wall-view template ready</h2>
+              <p id="result-summary"></p>
+              <div class="download-row">
+                <a id="download-project" class="download" download>Download project JSON</a>
+                <a id="download-svg" class="download" download>Download true-size SVG</a>
+              </div>
+            </div>
+            <img id="template-preview" alt="Generated mirrored mounting template preview">
+          </section>
+        </section>
+      </div>
+
+      <section class="safety" aria-label="Physical verification warning">
+        <strong>Measure twice.</strong>
+        <span>MountScribe transforms planar geometry. Before drilling, compare critical distances on the object and print at 100%, then verify the 100 mm calibration bar with a ruler.</span>
+      </section>
+    </main>
+
+    <footer>
+      <span>Open source · MIT · no image leaves your device</span>
+      <span>v0.1.0</span>
+    </footer>
+  </body>
+</html>

@@ -24,7 +24,8 @@
   ],
   "scripts": {
     "test": "node --test",
-    "test:unit": "node --test test/homography.test.mjs test/compiler.test.mjs test/cli.test.mjs"
+    "test:unit": "node --test test/homography.test.mjs test/compiler.test.mjs test/cli.test.mjs test/studio-server.test.mjs",
+    "test:browser": "playwright test"
   },
   "keywords": [
     "drill-template",
@@ -40,5 +41,8 @@
   "bugs": {
     "url": "https://github.com/KanadeK/mountscribe/issues"
   },
-  "homepage": "https://kanadek.github.io/mountscribe/"
+  "homepage": "https://kanadek.github.io/mountscribe/",
+  "devDependencies": {
+    "@playwright/test": "1.62.1"
+  }
 }

@@ -59,6 +59,7 @@ test("--version and --help expose the installed public contract", () => {
   assert.equal(help.status, 0);
   assert.match(help.stdout, /mountscribe validate <project>/);
   assert.match(help.stdout, /mountscribe compile <project> --out <directory>/);
+  assert.match(help.stdout, /mountscribe studio \[--port <number>\]/);
 });
 
 test("validate prints a machine-readable mapped report", async () => {
@@ -178,9 +179,12 @@ test("non-empty output requires --force and preserves unrelated files", async ()
 test("unknown commands and incomplete options exit 2", () => {
   const unknown = run(["guess"], process.cwd());
   const incomplete = run(["compile", "project.json", "--out"], process.cwd());
+  const invalidPort = run(["studio", "--port", "70000"], process.cwd());
 
   assert.equal(unknown.status, 2);
   assert.match(unknown.stderr, /unknown command/);
   assert.equal(incomplete.status, 2);
   assert.match(incomplete.stderr, /--out requires/);
+  assert.equal(invalidPort.status, 2);
+  assert.match(invalidPort.stderr, /port/i);
 });

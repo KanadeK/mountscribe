@@ -1,0 +1,24 @@
+{
+  "format_version": 1,
+  "name": "Workshop router backplate",
+  "capture": {
+    "width_px": 960,
+    "height_px": 640,
+    "view": "mounting_face"
+  },
+  "reference": {
+    "width": 300,
+    "height": 200,
+    "unit": "mm",
+    "corners_px": [[160, 90], [760, 120], [820, 560], [120, 520]]
+  },
+  "holes": [
+    { "id": "upper-left", "center_px": [280, 240], "diameter": 5, "unit": "mm" },
+    { "id": "upper-right", "center_px": [650, 260], "diameter": 5, "unit": "mm" },
+    { "id": "lower", "center_px": [560, 430], "diameter": 6, "unit": "mm" }
+  ],
+  "template": {
+    "padding_mm": 15,
+    "mirror_for_wall": true
+  }
+}

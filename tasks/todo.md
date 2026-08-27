@@ -50,8 +50,8 @@
 
 ## Task 5: Deliver the local annotation studio
 
-- [ ] Build an accessible, responsive photo canvas with ordered reference and hole points, undo/reset, clear errors, and demo loading.
-- [ ] Export format-v1 JSON and wall-view SVG using the shared core; never upload the selected image.
+- [x] Build an accessible, responsive photo canvas with ordered reference and hole points, undo/reset, clear errors, and demo loading.
+- [x] Export format-v1 JSON and wall-view SVG using the shared core; never upload the selected image.
 - [ ] Add remote Playwright coverage for mouse/keyboard flow, downloads, responsive layout, and clean console.
 
 **Dependencies:** Tasks 3-4
