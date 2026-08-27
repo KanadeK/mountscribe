@@ -34,7 +34,7 @@ test("annotates a perspective photo and downloads reproducible project and SVG f
     { id: "upper-right", diameter: "5", point: [650, 260] },
     { id: "lower", diameter: "6", point: [560, 430] },
   ]) {
-    await page.getByLabel("ID").fill(hole.id);
+    await page.getByLabel("ID", { exact: true }).fill(hole.id);
     await page.getByLabel("Diameter").fill(hole.diameter);
     await clickCanvas(canvas, ...hole.point);
   }
@@ -76,7 +76,7 @@ test("supports keyboard point placement and a narrow viewport without horizontal
   for (const [x, y] of [[160, 90], [760, 120], [820, 560], [120, 520]]) {
     await clickCanvas(canvas, x, y);
   }
-  await page.getByLabel("ID").fill("keyboard-hole");
+  await page.getByLabel("ID", { exact: true }).fill("keyboard-hole");
   await canvas.focus();
   for (let index = 0; index < 18; index += 1) {
     await page.keyboard.press("Shift+ArrowRight");
