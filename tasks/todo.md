@@ -52,7 +52,7 @@
 
 - [x] Build an accessible, responsive photo canvas with ordered reference and hole points, undo/reset, clear errors, and demo loading.
 - [x] Export format-v1 JSON and wall-view SVG using the shared core; never upload the selected image.
-- [ ] Add remote Playwright coverage for mouse/keyboard flow, downloads, responsive layout, and clean console.
+- [x] Add remote Playwright coverage for mouse/keyboard flow, downloads, responsive layout, clean console, and oversized-image rejection.
 
 **Dependencies:** Tasks 3-4
 
@@ -86,8 +86,8 @@
 
 ## Task 8: Review and release
 
-- [ ] Review correctness, simplicity, architecture, security, performance, docs, dead code, and public interface; resolve all required findings.
-- [ ] Verify author/committer identity, staged files, secret scan, no co-author trailers, clean worktree, and `v0.1.0` changelog.
+- [x] Review correctness, simplicity, architecture, security, performance, docs, dead code, and public interface; resolve all required findings.
+- [x] Verify author/committer identity, staged files, secret scan, no co-author trailers, clean worktree, and `v0.1.0` changelog.
 - [ ] Publish public GitHub repo, pass main/tag/Pages/Release workflows, verify assets and live installed behavior, then send Gmail.
 
 **Dependencies:** Tasks 1-7

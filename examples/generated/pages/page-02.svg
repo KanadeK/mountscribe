@@ -7,10 +7,11 @@
     .guide{stroke-width:.25;stroke-dasharray:8 3}.calibration{stroke-width:.5}.title{font:700 5px system-ui,sans-serif}
     .label{font:3.5px system-ui,sans-serif}.note{font:3px system-ui,sans-serif;fill:#222}
   </style>
-  <defs><clipPath id="page-clip-2"><rect x="10" y="10" width="190" height="277"/></clipPath></defs>
+  <defs><clipPath id="page-clip-2" clipPathUnits="userSpaceOnUse"><rect x="10" y="10" width="190" height="277"/></clipPath></defs>
   <text x="10" y="6" class="note">Page 2/2 · row 1, column 2 · overlap 5 mm</text>
-  <g clip-path="url(#page-clip-2)" transform="translate(-175 10)">
-    <rect x="0.25" y="0.25" width="209.750277" height="154.359653" class="edge"/>
+  <g clip-path="url(#page-clip-2)">
+    <g transform="translate(-175 10)">
+      <rect x="0.25" y="0.25" width="209.750277" height="154.359653" class="edge"/>
   <text x="10" y="9" class="title">Workshop router backplate</text>
   <text x="10" y="15" class="note">WALL VIEW — mirrored from mounting-face photo</text>
   <line x1="5" y1="77.429826" x2="205.250277" y2="77.429826" class="guide"/>
@@ -32,6 +33,7 @@
   <line x1="110" y1="143.859653" x2="110" y2="147.859653" class="calibration"/>
   <text x="10" y="142.859653" class="note">100 mm print check — measure before marking</text>
   <text x="200.250277" y="149.859653" text-anchor="end" class="note">Print at 100% · 210.250277 × 154.859653 mm</text>
+    </g>
   </g>
   <path d="M7 10h6M10 7v6" class="cross"/>
   <path d="M197 10h6M200 7v6" class="cross"/>

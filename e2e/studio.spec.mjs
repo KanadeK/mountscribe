@@ -94,3 +94,16 @@ test("supports keyboard point placement and a narrow viewport without horizontal
   await expect(page.locator("#hole-list")).toBeEmpty();
   await expect(page.getByRole("button", { name: "Generate project & SVG" })).toBeDisabled();
 });
+
+test("rejects oversized decoded images before allocating the annotation canvas", async ({ page }) => {
+  await page.goto("/");
+  await page.getByLabel("Mounting-face photo").setInputFiles({
+    name: "oversized.svg",
+    mimeType: "image/svg+xml",
+    buffer: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="20000" height="2"/>'),
+  });
+
+  await expect(page.getByRole("status")).toContainText("16,384 px per side");
+  await expect(page.locator("#canvas-empty")).toBeVisible();
+  await expect(page.getByLabel("Mounting face")).toHaveAttribute("width", "960");
+});

@@ -67,7 +67,7 @@ npm run studio
 
 ## Acceptance
 
-The complete local gate covers syntax, 21 unit/integration tests, deterministic fixtures, the Pages build, dependency audit, tarball contents, a clean installed CLI success path, an installed invalid-input failure path, a secret scan, and release metadata:
+The complete local gate covers syntax, 22 unit/integration tests, deterministic fixtures, the Pages build, dependency audit, tarball contents, a clean installed CLI success path, an installed invalid-input failure path, a secret scan, and release metadata:
 
 ```bash
 npm run check

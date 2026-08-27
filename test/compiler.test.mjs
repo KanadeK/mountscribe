@@ -206,6 +206,11 @@ test("large templates tile deterministically onto A4 and Letter pages", () => {
   assert.deepEqual(firstA4, secondA4);
   assert.match(firstA4.pages[0].svg, /width="210mm" height="297mm"/);
   assert.match(letter.pages[0].svg, /width="215\.9mm" height="279\.4mm"/);
+  assert.match(firstA4.pages[0].svg, /clipPath id="page-clip-1" clipPathUnits="userSpaceOnUse"/);
+  assert.match(
+    firstA4.pages[0].svg,
+    /<g clip-path="url\(#page-clip-1\)">\n\s+<g transform="translate\(10 10\)">/,
+  );
   assert.match(firstA4.pages[0].svg, /50 mm print check/);
   assert.deepEqual(
     firstA4.pages.map((page) => page.filename),
@@ -217,5 +222,26 @@ test("large templates tile deterministically onto A4 and Letter pages", () => {
       "page-05.svg",
       "page-06.svg",
     ],
+  );
+});
+
+test("paper tiling rejects projects that would expand beyond 256 pages", () => {
+  const enormous = project({
+    reference: {
+      width: 5000,
+      height: 5000,
+      unit: "mm",
+      corners_px: [[0, 0], [200, 0], [200, 100], [0, 100]],
+    },
+    outline_px: [[0, 0], [200, 0], [200, 100], [0, 100]],
+  });
+
+  assert.throws(
+    () => compileProject(enormous, { paper: "a4" }),
+    (error) => {
+      assert.ok(error instanceof ProjectError);
+      assert.match(error.message, /256 pages/);
+      return true;
+    },
   );
 });

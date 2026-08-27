@@ -1,8 +1,11 @@
+import { ProjectError } from "./errors.mjs";
+
 const HEADER_MM = 20;
 const FOOTER_MM = 20;
 const MINIMUM_TEMPLATE_WIDTH_MM = 120;
 const PAGE_MARGIN_MM = 10;
 const PAGE_OVERLAP_MM = 5;
+const MAX_PAGE_COUNT = 256;
 
 const PAPER = {
   a4: { widthMm: 210, heightMm: 297 },
@@ -132,6 +135,13 @@ export function renderPageSvgs(geometry, paperName) {
   const stepY = printableHeight - PAGE_OVERLAP_MM;
   const columns = pageCount(geometry.widthMm, printableWidth, stepX);
   const rows = pageCount(geometry.heightMm, printableHeight, stepY);
+  const totalPages = rows * columns;
+  if (totalPages > MAX_PAGE_COUNT) {
+    throw new ProjectError(
+      "TEMPLATE_TOO_LARGE",
+      `Paper tiling would require ${totalPages} pages; the maximum is ${MAX_PAGE_COUNT} pages.`,
+    );
+  }
   const content = templateElements(geometry);
   const pages = [];
 
@@ -144,12 +154,14 @@ export function renderPageSvgs(geometry, paperName) {
       const originY = row * stepY;
       const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${formatNumber(paper.widthMm)}mm" height="${formatNumber(paper.heightMm)}mm" viewBox="0 0 ${formatNumber(paper.widthMm)} ${formatNumber(paper.heightMm)}" role="img" aria-labelledby="page-title-${index}">
-  <title id="page-title-${index}">${escapeXml(geometry.projectName)} — page ${index} of ${rows * columns}</title>
+  <title id="page-title-${index}">${escapeXml(geometry.projectName)} — page ${index} of ${totalPages}</title>
   ${style()}
-  <defs><clipPath id="${clipId}"><rect x="${PAGE_MARGIN_MM}" y="${PAGE_MARGIN_MM}" width="${formatNumber(printableWidth)}" height="${formatNumber(printableHeight)}"/></clipPath></defs>
-  <text x="${PAGE_MARGIN_MM}" y="6" class="note">Page ${index}/${rows * columns} · row ${row + 1}, column ${column + 1} · overlap ${PAGE_OVERLAP_MM} mm</text>
-  <g clip-path="url(#${clipId})" transform="translate(${formatNumber(PAGE_MARGIN_MM - originX)} ${formatNumber(PAGE_MARGIN_MM - originY)})">
-    ${content}
+  <defs><clipPath id="${clipId}" clipPathUnits="userSpaceOnUse"><rect x="${PAGE_MARGIN_MM}" y="${PAGE_MARGIN_MM}" width="${formatNumber(printableWidth)}" height="${formatNumber(printableHeight)}"/></clipPath></defs>
+  <text x="${PAGE_MARGIN_MM}" y="6" class="note">Page ${index}/${totalPages} · row ${row + 1}, column ${column + 1} · overlap ${PAGE_OVERLAP_MM} mm</text>
+  <g clip-path="url(#${clipId})">
+    <g transform="translate(${formatNumber(PAGE_MARGIN_MM - originX)} ${formatNumber(PAGE_MARGIN_MM - originY)})">
+      ${content}
+    </g>
   </g>
   <path d="M${PAGE_MARGIN_MM - 3} ${PAGE_MARGIN_MM}h6M${PAGE_MARGIN_MM} ${PAGE_MARGIN_MM - 3}v6" class="cross"/>
   <path d="M${formatNumber(paper.widthMm - PAGE_MARGIN_MM - 3)} ${PAGE_MARGIN_MM}h6M${formatNumber(paper.widthMm - PAGE_MARGIN_MM)} ${PAGE_MARGIN_MM - 3}v6" class="cross"/>

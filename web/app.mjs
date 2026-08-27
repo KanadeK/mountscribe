@@ -2,6 +2,8 @@ import { compileProject } from "./core/compile.mjs";
 import { MountScribeError } from "./core/errors.mjs";
 
 const referenceLabels = ["top-left", "top-right", "bottom-right", "bottom-left"];
+const MAX_IMAGE_DIMENSION = 16_384;
+const MAX_IMAGE_PIXELS = 40_000_000;
 const elements = Object.fromEntries(
   [
     "annotation-canvas",
@@ -199,6 +201,17 @@ function loadImage(source, { demo = false } = {}) {
   return new Promise((resolve, reject) => {
     const image = new Image();
     image.addEventListener("load", () => {
+      if (
+        image.naturalWidth > MAX_IMAGE_DIMENSION ||
+        image.naturalHeight > MAX_IMAGE_DIMENSION ||
+        image.naturalWidth * image.naturalHeight > MAX_IMAGE_PIXELS
+      ) {
+        if (source.startsWith("blob:")) {
+          URL.revokeObjectURL(source);
+        }
+        reject(new Error("Image dimensions must be at most 16,384 px per side and 40 megapixels."));
+        return;
+      }
       if (state.imageUrl !== null) {
         URL.revokeObjectURL(state.imageUrl);
       }
