@@ -4,7 +4,7 @@
 
 - [x] Record research, rejected alternatives, assumptions, scope, threat model, commands, and success criteria.
 - [x] Initialize an independent `main` repository without touching the outer worktree.
-- [ ] Verify the documentation baseline and commit it.
+- [x] Verify the documentation baseline and commit it.
 
 **Dependencies:** None
 
@@ -14,9 +14,9 @@
 
 ## Task 2: Prove perspective mapping
 
-- [ ] Add failing tests for exact corner mapping, a perspective-distorted asymmetric fixture, and degenerate calibration.
-- [ ] Implement the eight-variable linear solve and homography projection with no dependency.
-- [ ] Pass focused geometry tests and document numerical bounds.
+- [x] Add failing tests for exact corner mapping, a perspective-distorted asymmetric fixture, and degenerate calibration.
+- [x] Implement the eight-variable linear solve and homography projection with no dependency.
+- [x] Pass focused geometry tests and document numerical bounds.
 
 **Dependencies:** Task 1
 
