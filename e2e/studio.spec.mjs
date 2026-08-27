@@ -24,7 +24,7 @@ test("annotates a perspective photo and downloads reproducible project and SVG f
   await page.getByRole("button", { name: "Load synthetic demo" }).click();
   await expect(page.getByRole("status")).toContainText("Loaded 960 × 640");
 
-  const canvas = page.getByLabel("Mounting face");
+  const canvas = page.locator("#annotation-canvas");
   for (const [x, y] of [[160, 90], [760, 120], [820, 560], [120, 520]]) {
     await clickCanvas(canvas, x, y);
   }
@@ -72,7 +72,7 @@ test("supports keyboard point placement and a narrow viewport without horizontal
   await page.getByRole("button", { name: "Load synthetic demo" }).click();
   await expect(page.getByRole("status")).toContainText("Loaded 960 × 640");
 
-  const canvas = page.getByLabel("Mounting face");
+  const canvas = page.locator("#annotation-canvas");
   for (const [x, y] of [[160, 90], [760, 120], [820, 560], [120, 520]]) {
     await clickCanvas(canvas, x, y);
   }
@@ -105,5 +105,5 @@ test("rejects oversized decoded images before allocating the annotation canvas",
 
   await expect(page.getByRole("status")).toContainText("16,384 px per side");
   await expect(page.locator("#canvas-empty")).toBeVisible();
-  await expect(page.getByLabel("Mounting face")).toHaveAttribute("width", "960");
+  await expect(page.locator("#annotation-canvas")).toHaveAttribute("width", "960");
 });
