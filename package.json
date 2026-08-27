@@ -16,16 +16,27 @@
   },
   "files": [
     "bin",
+    "docs",
     "src",
     "web",
     "examples",
+    "CHANGELOG.md",
     "README.md",
     "LICENSE"
   ],
   "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "lint": "node scripts/lint.mjs",
+    "preflight": "node scripts/preflight.mjs",
+    "release:preflight": "node scripts/preflight.mjs --require-clean",
+    "scan:secrets": "node scripts/secret-scan.mjs",
+    "studio": "node bin/mountscribe.mjs studio --port 4173",
     "test": "node --test",
     "test:unit": "node --test test/homography.test.mjs test/compiler.test.mjs test/cli.test.mjs test/studio-server.test.mjs",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "verify:example": "node scripts/verify-example.mjs",
+    "verify:package": "node scripts/verify-package.mjs"
   },
   "keywords": [
     "drill-template",

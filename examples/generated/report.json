@@ -1,0 +1,88 @@
+{
+  "formatVersion": 1,
+  "projectName": "Workshop router backplate",
+  "orientation": "wall_view_mirrored",
+  "referenceMm": {
+    "width": 300,
+    "height": 200
+  },
+  "mirrorAxisMm": 151.299292886,
+  "templateMm": {
+    "width": 210.250276953,
+    "height": 154.859652514
+  },
+  "paper": "a4",
+  "pageCount": 2,
+  "holes": [
+    {
+      "id": "upper-left",
+      "diameterMm": 5,
+      "captureMm": [
+        63.67415441,
+        73.485122519
+      ],
+      "wallMm": [
+        238.924431363,
+        73.485122519
+      ],
+      "templateMm": [
+        192.750276953,
+        37.5
+      ]
+    },
+    {
+      "id": "upper-right",
+      "diameterMm": 5,
+      "captureMm": [
+        238.924431363,
+        73.78371545
+      ],
+      "wallMm": [
+        63.67415441,
+        73.78371545
+      ],
+      "templateMm": [
+        17.5,
+        37.798592931
+      ]
+    },
+    {
+      "id": "lower",
+      "diameterMm": 6,
+      "captureMm": [
+        192.035872505,
+        152.844775033
+      ],
+      "wallMm": [
+        110.562713268,
+        152.844775033
+      ],
+      "templateMm": [
+        64.388558858,
+        116.859652514
+      ]
+    }
+  ],
+  "distances": [
+    {
+      "from": "upper-left",
+      "to": "upper-right",
+      "distanceMm": 175.250531
+    },
+    {
+      "from": "upper-left",
+      "to": "lower",
+      "distanceMm": 150.912839
+    },
+    {
+      "from": "upper-right",
+      "to": "lower",
+      "distanceMm": 91.919465
+    }
+  ],
+  "warnings": [
+    "Verify critical distances on the object before marking or drilling.",
+    "Print at 100% and measure every page calibration bar before use.",
+    "No outline was supplied; template bounds come from hole extents."
+  ]
+}

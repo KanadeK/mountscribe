@@ -40,7 +40,7 @@
 
 - [x] Add failing integration tests for `validate`, `compile`, version/help, exit codes, and expected I/O failures.
 - [x] Implement CLI parsing and file-system boundary without shell execution or partial invalid outputs.
-- [ ] Install the packed tarball in an isolated directory and run the console entry point against success/failure fixtures.
+- [x] Install the packed tarball in an isolated directory and run the console entry point against success/failure fixtures.
 
 **Dependencies:** Task 3
 
@@ -62,9 +62,9 @@
 
 ## Task 6: Make examples and failures useful
 
-- [ ] Commit a synthetic perspective photo/project plus invalid fixtures and generated preview evidence.
-- [ ] Document quick start, format, algorithm, privacy/safety boundary, acceptance commands, and symptom-to-fix troubleshooting.
-- [ ] Provide English and Chinese first-run instructions without duplicating the reference docs.
+- [x] Commit a synthetic perspective photo/project plus invalid fixtures and generated preview evidence.
+- [x] Document quick start, format, algorithm, privacy/safety boundary, acceptance commands, and symptom-to-fix troubleshooting.
+- [x] Provide English and Chinese first-run instructions without duplicating the reference docs.
 
 **Dependencies:** Tasks 3-5
 
@@ -74,9 +74,9 @@
 
 ## Task 7: Automate the release gate
 
-- [ ] Add syntax/lint, unit/integration, deterministic output, audit, build, package, clean-install, and secret checks to one command.
-- [ ] Add Ubuntu/Windows CI, isolated browser E2E, GitHub Pages, and tag-driven Release workflows.
-- [ ] Package npm tarball, example bundle, and generated demo evidence with reproducible manifests.
+- [x] Add syntax/lint, unit/integration, deterministic output, audit, build, package, clean-install, and secret checks to one command.
+- [x] Add Ubuntu/Windows CI, isolated browser E2E, GitHub Pages, and tag-driven Release workflows.
+- [x] Package npm tarball, example project, and generated demo evidence with a release manifest.
 
 **Dependencies:** Tasks 4-6
 

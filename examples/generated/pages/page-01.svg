@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297" role="img" aria-labelledby="page-title-1">
+  <title id="page-title-1">Workshop router backplate — page 1 of 2</title>
+  <style>
+    .edge,.outline,.hole,.cross,.guide,.calibration{fill:none;stroke:#111;vector-effect:non-scaling-stroke}
+    .edge{stroke-width:.25}.outline{stroke-width:.35;stroke-dasharray:3 2}.hole{stroke-width:.45}.cross{stroke-width:.25}
+    .guide{stroke-width:.25;stroke-dasharray:8 3}.calibration{stroke-width:.5}.title{font:700 5px system-ui,sans-serif}
+    .label{font:3.5px system-ui,sans-serif}.note{font:3px system-ui,sans-serif;fill:#222}
+  </style>
+  <defs><clipPath id="page-clip-1"><rect x="10" y="10" width="190" height="277"/></clipPath></defs>
+  <text x="10" y="6" class="note">Page 1/2 · row 1, column 1 · overlap 5 mm</text>
+  <g clip-path="url(#page-clip-1)" transform="translate(10 10)">
+    <rect x="0.25" y="0.25" width="209.750277" height="154.359653" class="edge"/>
+  <text x="10" y="9" class="title">Workshop router backplate</text>
+  <text x="10" y="15" class="note">WALL VIEW — mirrored from mounting-face photo</text>
+  <line x1="5" y1="77.429826" x2="205.250277" y2="77.429826" class="guide"/>
+  <text x="10" y="75.429826" class="note">LEVEL / CENTRE GUIDE</text>
+  <circle cx="192.750277" cy="37.5" r="2.5" class="hole"/>
+  <line x1="188.750277" y1="37.5" x2="196.750277" y2="37.5" class="cross"/>
+  <line x1="192.750277" y1="33.5" x2="192.750277" y2="41.5" class="cross"/>
+  <text x="197.750277" y="34.5" class="label">upper-left · Ø5 mm</text>
+  <circle cx="17.5" cy="37.798593" r="2.5" class="hole"/>
+  <line x1="13.5" y1="37.798593" x2="21.5" y2="37.798593" class="cross"/>
+  <line x1="17.5" y1="33.798593" x2="17.5" y2="41.798593" class="cross"/>
+  <text x="22.5" y="34.798593" class="label">upper-right · Ø5 mm</text>
+  <circle cx="64.388559" cy="116.859653" r="3" class="hole"/>
+  <line x1="60.388559" y1="116.859653" x2="68.388559" y2="116.859653" class="cross"/>
+  <line x1="64.388559" y1="112.859653" x2="64.388559" y2="120.859653" class="cross"/>
+  <text x="69.388559" y="113.859653" class="label">lower · Ø6 mm</text>
+  <line x1="10" y1="145.859653" x2="110" y2="145.859653" class="calibration"/>
+  <line x1="10" y1="143.859653" x2="10" y2="147.859653" class="calibration"/>
+  <line x1="110" y1="143.859653" x2="110" y2="147.859653" class="calibration"/>
+  <text x="10" y="142.859653" class="note">100 mm print check — measure before marking</text>
+  <text x="200.250277" y="149.859653" text-anchor="end" class="note">Print at 100% · 210.250277 × 154.859653 mm</text>
+  </g>
+  <path d="M7 10h6M10 7v6" class="cross"/>
+  <path d="M197 10h6M200 7v6" class="cross"/>
+  <line x1="10" y1="291" x2="60" y2="291" class="calibration"/>
+  <text x="10" y="290" class="note">50 mm print check</text>
+</svg>

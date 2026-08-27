@@ -1,0 +1,22 @@
+{
+  "format_version": 1,
+  "name": "Invalid crossed reference",
+  "capture": {
+    "width_px": 960,
+    "height_px": 640,
+    "view": "mounting_face"
+  },
+  "reference": {
+    "width": 300,
+    "height": 200,
+    "unit": "mm",
+    "corners_px": [[160, 90], [820, 560], [760, 120], [120, 520]]
+  },
+  "holes": [
+    { "id": "must-not-render", "center_px": [280, 240], "diameter": 5, "unit": "mm" }
+  ],
+  "template": {
+    "padding_mm": 15,
+    "mirror_for_wall": true
+  }
+}
